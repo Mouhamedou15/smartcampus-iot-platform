@@ -103,7 +103,7 @@ Système IoT distribué pour gérer 3 zones d'un campus :
 
 ### 1. Cloner le projet
 ```bash
-git clone https://github.com/VOTRE-USERNAME/smartcampus-iot-platform.git
+git clone https://github.com/Mouhamedou15/smartcampus-iot-platform
 cd smartcampus-iot-platform
 ```
 
