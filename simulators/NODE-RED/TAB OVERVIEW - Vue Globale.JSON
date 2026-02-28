@@ -1,0 +1,653 @@
+[
+    {
+        "id": "ui-base-config",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#1565C0",
+                "baseColor": "#1565C0",
+                "baseFont": "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#1565C0",
+                "baseColor": "#1565C0",
+                "baseFont": "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                "edited": true
+            },
+            "customTheme": {
+                "name": "SmartCampus Theme",
+                "default": "#1565C0",
+                "baseColor": "#1565C0",
+                "baseFont": "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": false,
+                    "value": "#1565C0",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#1565C0",
+                    "edited": true
+                },
+                "page-backgroundColor": {
+                    "value": "#FFFFFF",
+                    "edited": true
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#FFFFFF",
+                    "edited": true
+                },
+                "group-textColor": {
+                    "value": "#1565C0",
+                    "edited": true
+                },
+                "group-borderColor": {
+                    "value": "#E0E6ED",
+                    "edited": true
+                },
+                "group-backgroundColor": {
+                    "value": "#FFFFFF",
+                    "edited": true
+                },
+                "widget-textColor": {
+                    "value": "#2C3E50",
+                    "edited": true
+                },
+                "widget-backgroundColor": {
+                    "value": "#1565C0",
+                    "edited": true
+                },
+                "widget-borderColor": {
+                    "value": "#E0E6ED",
+                    "edited": true
+                },
+                "base-font": {
+                    "value": "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "🏫 SmartCampus IoT",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "flow-overview",
+        "type": "tab",
+        "label": "🏠 Vue Globale",
+        "disabled": false,
+        "info": "Dashboard principal SmartCampus IoT"
+    },
+    {
+        "id": "tab-overview-dash",
+        "type": "ui_tab",
+        "name": "🏠 Vue Globale",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "group-css-global",
+        "type": "ui_group",
+        "name": " ",
+        "tab": "tab-overview-dash",
+        "order": 0,
+        "disp": false,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "group-overview-header",
+        "type": "ui_group",
+        "name": " ",
+        "tab": "tab-overview-dash",
+        "order": 1,
+        "disp": false,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "group-sim-overview",
+        "type": "ui_group",
+        "name": "🎮 Simulation Active",
+        "tab": "tab-overview-dash",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "group-status",
+        "type": "ui_group",
+        "name": "📊 Capteurs en Temps Réel",
+        "tab": "tab-overview-dash",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "group-zones-status",
+        "type": "ui_group",
+        "name": "🏢 Statut des Zones",
+        "tab": "tab-overview-dash",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "group-alerts-overview",
+        "type": "ui_group",
+        "name": "🚨 Alertes Actives",
+        "tab": "tab-overview-dash",
+        "order": 5,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+
+    {
+        "id": "css-global-template",
+        "type": "ui_template",
+        "z": "flow-overview",
+        "group": "group-css-global",
+        "name": "CSS Global SmartCampus",
+        "order": 1,
+        "width": "1",
+        "height": "1",
+        "format": "<style>\n/* ═══════ SmartCampus Light Theme CSS ═══════ */\n\n/* Cards avec coins arrondis et ombres légères */\n.nr-dashboard-cardpanel {\n    border-radius: 12px !important;\n    box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06) !important;\n    transition: box-shadow 0.3s ease !important;\n    margin: 4px !important;\n    border: 1px solid #E8ECF0 !important;\n}\n.nr-dashboard-cardpanel:hover {\n    box-shadow: 0 4px 16px rgba(21,101,192,0.12), 0 2px 6px rgba(0,0,0,0.08) !important;\n}\n\n/* Boutons arrondis */\n.nr-dashboard-widget .md-button {\n    border-radius: 8px !important;\n    font-weight: 600 !important;\n    letter-spacing: 0.3px !important;\n    text-transform: none !important;\n    transition: all 0.2s ease !important;\n}\n.nr-dashboard-widget .md-button:hover {\n    transform: translateY(-1px) !important;\n    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;\n}\n\n/* Jauges texte plus lisible */\n.nr-dashboard-gauge text {\n    font-weight: 700 !important;\n}\n\n/* Graphiques améliorés */\n.nr-dashboard-widget canvas {\n    border-radius: 8px !important;\n}\n\n/* Titres de groupes */\n.nr-dashboard-cardtitle {\n    font-size: 15px !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.5px !important;\n}\n\n/* Sliders améliorés */\nmd-slider .md-track-fill {\n    border-radius: 3px !important;\n}\nmd-slider .md-thumb {\n    border-radius: 50% !important;\n}\n\n/* Animation douce pour les valeurs */\n.nr-dashboard-widget-text {\n    transition: color 0.3s ease !important;\n}\n\n/* Scrollbar light */\n::-webkit-scrollbar {\n    width: 8px;\n}\n::-webkit-scrollbar-track {\n    background: #F5F7FA;\n}\n::-webkit-scrollbar-thumb {\n    background: #C8D1DB;\n    border-radius: 4px;\n}\n::-webkit-scrollbar-thumb:hover {\n    background: #1565C0;\n}\n</style>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 200,
+        "y": 40,
+        "wires": [[]]
+    },
+
+    {
+        "id": "overview-header-html",
+        "type": "ui_template",
+        "z": "flow-overview",
+        "group": "group-overview-header",
+        "name": "Header SmartCampus",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "format": "<div style=\"text-align:center; padding:18px 10px; background:linear-gradient(135deg, #1565C0 0%, #1E88E5 40%, #00ACC1 100%); border-radius:12px; margin:-8px; box-shadow:0 4px 15px rgba(21,101,192,0.3);\">\n  <h1 style=\"color:#fff; margin:0 0 6px 0; font-size:24px; font-weight:700; letter-spacing:1.5px;\">🏫 SMARTCAMPUS IoT</h1>\n  <p style=\"color:rgba(255,255,255,0.9); margin:0 0 10px 0; font-size:14px;\">Tableau de Bord — Plateforme IoT Universitaire</p>\n  <div style=\"display:flex; justify-content:center; gap:12px; flex-wrap:wrap;\">\n    <span style=\"background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; color:#fff; font-weight:500;\">🏫 5 Salles</span>\n    <span style=\"background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; color:#fff; font-weight:500;\">📚 Bibliothèque</span>\n    <span style=\"background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; color:#fff; font-weight:500;\">🚗 30 Places</span>\n    <span style=\"background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; color:#fff; font-weight:500;\">~50 Capteurs</span>\n  </div>\n</div>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 200,
+        "y": 80,
+        "wires": [[]]
+    },
+
+    {
+        "id": "inject-timestamp",
+        "type": "inject",
+        "z": "flow-overview",
+        "name": "Toutes les 5s",
+        "props": [{"p": "payload"}],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 120,
+        "wires": [["format-timestamp"]]
+    },
+    {
+        "id": "format-timestamp",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Format Date/Heure",
+        "func": "var now = new Date();\nvar options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };\nvar dateStr = now.toLocaleDateString('fr-FR', options);\nvar timeStr = now.toLocaleTimeString('fr-FR');\nmsg.payload = '📅 ' + dateStr + '  ⏰ ' + timeStr;\nreturn msg;",
+        "outputs": 1,
+        "x": 370,
+        "y": 120,
+        "wires": [["ui-timestamp-text"]]
+    },
+    {
+        "id": "ui-timestamp-text",
+        "type": "ui_text",
+        "z": "flow-overview",
+        "group": "group-status",
+        "order": 1,
+        "width": "12",
+        "height": "1",
+        "name": "Horodatage",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "className": "",
+        "x": 580,
+        "y": 120,
+        "wires": []
+    },
+
+    {
+        "id": "mqtt-sim-status-overview",
+        "type": "mqtt in",
+        "z": "flow-overview",
+        "name": "← Statut Simulation",
+        "topic": "campus/simulation/status",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mqtt-broker-config",
+        "x": 170,
+        "y": 180,
+        "wires": [["func-overview-sim-status"]]
+    },
+    {
+        "id": "func-overview-sim-status",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Format Statut Sim",
+        "func": "var d = msg.payload;\nvar mode = d.mode === 'auto' ? '🔄 AUTO' : '✋ MANUEL';\nvar scenarios = {\n    morning: '🌅 Matin',\n    lunch: '🍽️ Midi',\n    afternoon: '☀️ Après-midi',\n    night: '🌙 Nuit'\n};\nvar name = scenarios[d.scenario_key] || d.current_scenario || '-';\nmsg.payload = mode + '  │  ' + name;\nreturn msg;",
+        "outputs": 1,
+        "x": 410,
+        "y": 180,
+        "wires": [["ui-sim-status-overview"]]
+    },
+    {
+        "id": "ui-sim-status-overview",
+        "type": "ui_text",
+        "z": "flow-overview",
+        "group": "group-sim-overview",
+        "order": 1,
+        "width": "8",
+        "height": "1",
+        "name": "Statut Simulation",
+        "label": "🎮 Simulation",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 660,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "btn-overview-goto-sim",
+        "type": "ui_button",
+        "z": "flow-overview",
+        "name": "Aller aux contrôles",
+        "group": "group-sim-overview",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "label": "⚙️ Contrôler la Simulation",
+        "tooltip": "Ouvrir le panneau de contrôle simulation",
+        "color": "white",
+        "bgcolor": "#1565C0",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 210,
+        "y": 220,
+        "wires": [[]]
+    },
+
+    {
+        "id": "mqtt-all-co2",
+        "type": "mqtt in",
+        "z": "flow-overview",
+        "name": "CO2 Toutes Salles",
+        "topic": "campus/zone1/classroom/+/co2",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mqtt-broker-config",
+        "x": 150,
+        "y": 300,
+        "wires": [["compute-avg-co2"]]
+    },
+    {
+        "id": "compute-avg-co2",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Moyenne CO2 Campus",
+        "func": "var context = flow.get('co2_values') || {};\nvar topic = msg.topic;\nvar parts = topic.split('/');\nvar roomId = parts[3];\ncontext[roomId] = msg.payload.value;\nflow.set('co2_values', context);\nvar values = Object.values(context);\nvar avg = values.reduce((a,b) => a+b, 0) / values.length;\nmsg.payload = Math.round(avg);\nreturn msg;",
+        "outputs": 1,
+        "x": 390,
+        "y": 300,
+        "wires": [["gauge-avg-co2", "check-co2-alert"]]
+    },
+    {
+        "id": "gauge-avg-co2",
+        "type": "ui_gauge",
+        "z": "flow-overview",
+        "name": "CO2 Moyen Campus",
+        "group": "group-zones-status",
+        "order": 1,
+        "width": "4",
+        "height": "4",
+        "gtype": "gage",
+        "title": "🌿 CO2 Moyen Campus",
+        "label": "ppm",
+        "format": "{{value}}",
+        "min": "400",
+        "max": "2000",
+        "colors": ["#00C853", "#FFD600", "#FF1744"],
+        "seg1": "800",
+        "seg2": "1500",
+        "className": "",
+        "x": 640,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "check-co2-alert",
+        "type": "switch",
+        "z": "flow-overview",
+        "name": "Alerte CO2 ?",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {"t": "gt", "v": "1500", "vt": "num"},
+            {"t": "gt", "v": "800", "vt": "num"},
+            {"t": "else"}
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 390,
+        "y": 370,
+        "wires": [
+            ["alert-co2-danger"],
+            ["alert-co2-warning"],
+            ["alert-co2-ok"]
+        ]
+    },
+    {
+        "id": "alert-co2-danger",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "CO2 DANGER",
+        "func": "msg.payload = '🚨 CRITIQUE: ' + msg.payload + ' ppm — Ventilation requise!';\nmsg.color = '#FF1744';\nreturn msg;",
+        "outputs": 1,
+        "x": 610,
+        "y": 350,
+        "wires": [["ui-alert-text", "ui-notification-alert"]]
+    },
+    {
+        "id": "alert-co2-warning",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "CO2 WARNING",
+        "func": "msg.payload = '⚠️ Élevé: ' + msg.payload + ' ppm — Surveiller';\nreturn msg;",
+        "outputs": 1,
+        "x": 610,
+        "y": 390,
+        "wires": [["ui-alert-text"]]
+    },
+    {
+        "id": "alert-co2-ok",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "CO2 OK",
+        "func": "msg.payload = '✅ Normal: ' + msg.payload + ' ppm';\nreturn msg;",
+        "outputs": 1,
+        "x": 600,
+        "y": 430,
+        "wires": [["ui-alert-text"]]
+    },
+    {
+        "id": "ui-alert-text",
+        "type": "ui_text",
+        "z": "flow-overview",
+        "group": "group-alerts-overview",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Alerte CO2",
+        "label": "🌿 CO2 Campus",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 830,
+        "y": 390,
+        "wires": []
+    },
+    {
+        "id": "ui-notification-alert",
+        "type": "ui_toast",
+        "z": "flow-overview",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Notification CO2",
+        "x": 850,
+        "y": 350,
+        "wires": []
+    },
+
+    {
+        "id": "mqtt-zone2-occ-overview",
+        "type": "mqtt in",
+        "z": "flow-overview",
+        "name": "Occupation Bibliothèque",
+        "topic": "campus/zone2/library/occupation",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mqtt-broker-config",
+        "x": 170,
+        "y": 490,
+        "wires": [["parse-zone2-overview"]]
+    },
+    {
+        "id": "parse-zone2-overview",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Parse Bibliothèque",
+        "func": "var occ = msg.payload.value || 0;\nvar total = 60;\nvar rate = Math.round((occ / total) * 100);\nmsg.payload = rate;\nflow.set('library_occ', occ);\nflow.set('library_rate', rate);\nreturn msg;",
+        "outputs": 1,
+        "x": 410,
+        "y": 490,
+        "wires": [["gauge-library-overview", "check-library-alert"]]
+    },
+    {
+        "id": "gauge-library-overview",
+        "type": "ui_gauge",
+        "z": "flow-overview",
+        "name": "Occupation Bibliothèque",
+        "group": "group-zones-status",
+        "order": 2,
+        "width": "4",
+        "height": "4",
+        "gtype": "donut",
+        "title": "📚 Bibliothèque",
+        "label": "%",
+        "format": "{{value}}%",
+        "min": "0",
+        "max": "100",
+        "colors": ["#00C853", "#FFD600", "#FF1744"],
+        "seg1": "60",
+        "seg2": "85",
+        "className": "",
+        "x": 650,
+        "y": 470,
+        "wires": []
+    },
+    {
+        "id": "check-library-alert",
+        "type": "switch",
+        "z": "flow-overview",
+        "name": "Alerte Bibliothèque?",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {"t": "gt", "v": "85", "vt": "num"},
+            {"t": "else"}
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 420,
+        "y": 550,
+        "wires": [["alert-library-full"], []]
+    },
+    {
+        "id": "alert-library-full",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Bibliothèque Pleine",
+        "func": "msg.payload = '🚨 PLEINE: ' + msg.payload + '% — Accès limité!';\nreturn msg;",
+        "outputs": 1,
+        "x": 650,
+        "y": 550,
+        "wires": [["ui-alert-library"]]
+    },
+    {
+        "id": "ui-alert-library",
+        "type": "ui_text",
+        "z": "flow-overview",
+        "group": "group-alerts-overview",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Alerte Bibliothèque",
+        "label": "📚 Bibliothèque",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 870,
+        "y": 550,
+        "wires": []
+    },
+
+    {
+        "id": "mqtt-parking-overview",
+        "type": "mqtt in",
+        "z": "flow-overview",
+        "name": "Places Parking",
+        "topic": "campus/zone3/parking/+",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mqtt-broker-config",
+        "x": 150,
+        "y": 630,
+        "wires": [["compute-parking-spots"]]
+    },
+    {
+        "id": "compute-parking-spots",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Calcul Places Libres",
+        "func": "var spots = flow.get('parking_spots') || {};\nvar topic = msg.topic;\nvar parts = topic.split('/');\nvar spotType = parts[3];\nif (spotType && spotType.startsWith('spot')) {\n    spots[spotType] = msg.payload.value;\n    flow.set('parking_spots', spots);\n    var total = Object.keys(spots).length;\n    var occupied = Object.values(spots).filter(v => v === 1).length;\n    var available = total - occupied;\n    msg.payload = available;\n    msg.total = total;\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "x": 400,
+        "y": 630,
+        "wires": [["gauge-parking-overview", "check-parking-alert"]]
+    },
+    {
+        "id": "gauge-parking-overview",
+        "type": "ui_gauge",
+        "z": "flow-overview",
+        "name": "Places Parking",
+        "group": "group-zones-status",
+        "order": 3,
+        "width": "4",
+        "height": "4",
+        "gtype": "gage",
+        "title": "🚗 Parking Libre",
+        "label": "/ 30 places",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "30",
+        "colors": ["#FF1744", "#FFD600", "#00C853"],
+        "seg1": "5",
+        "seg2": "15",
+        "className": "",
+        "x": 640,
+        "y": 610,
+        "wires": []
+    },
+    {
+        "id": "check-parking-alert",
+        "type": "switch",
+        "z": "flow-overview",
+        "name": "Parking Plein?",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {"t": "lt", "v": "5", "vt": "num"},
+            {"t": "else"}
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 400,
+        "y": 700,
+        "wires": [["alert-parking-full"], []]
+    },
+    {
+        "id": "alert-parking-full",
+        "type": "function",
+        "z": "flow-overview",
+        "name": "Parking Presque Plein",
+        "func": "msg.payload = '🚨 PRESQUE PLEIN: ' + msg.payload + ' places restantes!';\nreturn msg;",
+        "outputs": 1,
+        "x": 630,
+        "y": 700,
+        "wires": [["ui-alert-parking"]]
+    },
+    {
+        "id": "ui-alert-parking",
+        "type": "ui_text",
+        "z": "flow-overview",
+        "group": "group-alerts-overview",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Alerte Parking",
+        "label": "🚗 Parking",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 850,
+        "y": 700,
+        "wires": []
+    }
+]

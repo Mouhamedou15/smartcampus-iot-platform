@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # MONGODB - Base de données
+  # ==========================================
+  mongodb:
+    image: mongo:7.0
+    container_name: smartcampus-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: smartcampus2024
+      MONGO_INITDB_DATABASE: smartcampus
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - smartcampus-network
+    restart: unless-stopped
+
+  # ==========================================
+  # MOSQUITTO - Broker MQTT
+  # ==========================================
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: smartcampus-mosquitto
+    ports:
+      - "1883:1883"      # Port MQTT
+      - "9001:9001"      # Port WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - smartcampus-network
+    restart: unless-stopped
+    user: "1883:1883"
+    command: mosquitto -c /mosquitto/config/mosquitto.conf
+
+  # ==========================================
+  # NODE-RED - Orchestration IoT
+  # ==========================================
+  nodered:
+    image: nodered/node-red:latest
+    container_name: smartcampus-nodered
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=Africa/Casablanca
+    volumes:
+      - nodered_data:/data
+    depends_on:
+      - mosquitto
+      - mongodb
+    networks:
+      - smartcampus-network
+    restart: unless-stopped
+
+# ==========================================
+# VOLUMES - Persistance des données
+# ==========================================
+volumes:
+  mongodb_data:
+    driver: local
+  mosquitto_data:
+    driver: local
+  mosquitto_log:
+    driver: local
+  nodered_data:
+    driver: local
+
+# ==========================================
+# NETWORK - Réseau commun
+# ==========================================
+networks:
+  smartcampus-network:
+    driver: bridge

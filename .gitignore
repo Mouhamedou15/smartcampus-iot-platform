@@ -1,0 +1,89 @@
+# ============================================================
+# FICHIERS À IGNORER (ne pas envoyer sur GitHub)
+# ============================================================
+
+# ── Général ──
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# ── Backend Java ──
+target/
+*.class
+*.jar
+*.war
+.mvn/
+mvnw
+mvnw.cmd
+
+# ── Frontend Node.js ──
+node_modules/
+.next/
+out/
+dist/
+build/
+*.lock
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# ── IDE ──
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# ── Docker ──
+*.log
+
+# ── MongoDB ──
+data/
+
+# ── Secrets (TRÈS IMPORTANT) ──
+.env
+.env.local
+application-prod.properties
+*.key
+*.pem
+passwords.txt
+
+# ── Temporaires ──
+*.swp
+*.swo
+*~
+```
+
+**⚠️ POURQUOI .gitignore ?**
+- Ne pas uploader 500 MB de `node_modules/`
+- Ne pas partager mots de passe (`.env`)
+- Garder le repo propre et léger
+
+---
+
+## **💻 ÉTAPE 5 : INSTALLER GIT SUR TON PC**
+
+### **5.1 Télécharger Git**
+- Va sur : **https://git-scm.com/download/win**
+- Télécharge **Git for Windows**
+- Lance l'installateur
+
+### **5.2 Installation (options recommandées)**
+```
+✅ Git Bash Here (clic droit dans dossiers)
+✅ Use Visual Studio Code as Git's default editor (si tu as VS Code)
+✅ Git from the command line and also from 3rd-party software
+✅ Use bundled OpenSSH
+✅ Use the OpenSSL library
+✅ Checkout Windows-style, commit Unix-style line endings
+✅ Use MinTTY (terminal par défaut)
+✅ Default (fast-forward or merge)
+✅ Git Credential Manager
+✅ Enable file system caching

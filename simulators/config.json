@@ -1,0 +1,67 @@
+{
+    "mqtt": {
+      "broker": "localhost",
+      "port": 1883,
+      "username": "",
+      "password": "",
+      "keepalive": 60,
+      "qos": 1
+    },
+    "topics": {
+      "registration": "campus/registration/announce",
+      "zone1": {
+        "classroom": "campus/zone1/classroom/{room_id}/{sensor_type}",
+        "ventilation_command": "campus/zone1/classroom/{room_id}/ventilation/command",
+        "ventilation_state": "campus/zone1/classroom/{room_id}/ventilation/state",
+        "lights_command": "campus/zone1/classroom/{room_id}/lights/command",
+        "lights_state": "campus/zone1/classroom/{room_id}/lights/state"
+      },
+      "zone2": {
+        "library": "campus/zone2/library/{sensor_type}",
+        "rfid_events": "campus/zone2/library/rfid/events",
+        "rfid_response": "campus/zone2/library/rfid/response",
+        "occupation_update": "campus/zone2/library/occupation/update"
+      },
+      "zone3": {
+        "parking": "campus/zone3/parking/{sensor_type}",
+        "camera_detection": "campus/zone3/parking/camera/detection",
+        "barrier_command": "campus/zone3/parking/barrier/command",
+        "barrier_state": "campus/zone3/parking/barrier/state"
+      }
+    },
+    "timing": {
+      "publish_interval": 10,
+      "registration_retry": 5,
+      "actuator_response_time": 2
+    },
+    "simulation": {
+      "mode": "auto",
+      "cycle_duration": 120,
+      "control_topic": "campus/simulation/control",
+      "status_topic": "campus/simulation/status"
+    },
+    "classrooms": {
+      "rooms": ["A101", "A102", "A103", "A104", "A105"],
+      "max_capacity": 50
+    },
+    "library": {
+      "total_seats": 60,
+      "authorized_badges": [
+        "STU-2547",
+        "STU-1023",
+        "STU-3456",
+        "STU-7890",
+        "STU-4567"
+      ]
+    },
+    "parking": {
+      "total_spots": 30,
+      "authorized_plates": [
+        "ABC-1234",
+        "XYZ-5678",
+        "DEF-9012",
+        "GHI-3456",
+        "JKL-7890"
+      ]
+    }
+  }
